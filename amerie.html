@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Amerié</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Special+Elite&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noche: #0e0a14;
+    --vino: #5c1a2b;
+    --rosa: #f3b6c4;
+    --crema: #f6efe4;
+    --tinta: #2a2124;
+    --oro: #d9b26f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--noche);
+    color: var(--crema);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 20px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Pantalla inicial ---------- */
+  #portada {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, #1d1220 0%, var(--noche) 70%);
+    text-align: center; padding: 2rem;
+    transition: opacity 1.2s ease, visibility 1.2s;
+  }
+  #portada.fuera { opacity: 0; visibility: hidden; }
+  #portada h1 {
+    font-family: "Special Elite", monospace;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 9vw, 4.5rem);
+    letter-spacing: .05em;
+    min-height: 1.3em;
+  }
+  #portada p { opacity: 0; margin-top: 1rem; font-style: italic; color: var(--rosa); transition: opacity 1s; }
+  #portada p.ver { opacity: .9; }
+  .boton {
+    margin-top: 2.5rem; opacity: 0; pointer-events: none;
+    background: transparent; color: var(--crema);
+    border: 1px solid var(--rosa); border-radius: 999px;
+    padding: .8rem 2.2rem; font: inherit; font-size: 1.05rem; letter-spacing: .1em;
+    cursor: pointer; transition: opacity 1s, background .3s, color .3s;
+  }
+  .boton.ver { opacity: 1; pointer-events: auto; }
+  .boton:hover { background: var(--rosa); color: var(--noche); }
+
+  /* ---------- Secciones ---------- */
+  section { min-height: 100vh; padding: 5rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+  .contenedor { max-width: 720px; width: 100%; }
+  .aparece { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
+  .aparece.visible { opacity: 1; transform: none; }
+
+  /* Hero */
+  #hero { text-align: center; background: radial-gradient(circle at 50% 30%, #3a1426 0%, var(--noche) 65%); }
+  #hero .pequeno { font-family: "Special Elite", monospace; color: var(--rosa); letter-spacing: .3em; font-size: .85rem; text-transform: uppercase; }
+  #hero h2 { font-family: "Dancing Script", cursive; font-size: clamp(3rem, 13vw, 6.5rem); line-height: 1.1; margin: 1rem 0; color: #fff; text-shadow: 0 0 30px rgba(243,182,196,.45); }
+  #hero .nombre { font-size: clamp(1.4rem, 5vw, 2rem); letter-spacing: .15em; color: var(--oro); }
+  #hero img { width: 150px; margin-top: 2rem; filter: drop-shadow(0 10px 25px rgba(243,182,196,.35)); animation: flotar 4s ease-in-out infinite; }
+  @keyframes flotar { 50% { transform: translateY(-12px); } }
+  .flecha { position: absolute; bottom: 2rem; font-size: .9rem; opacity: .6; animation: flotar 2.5s infinite; font-family: "Special Elite", monospace; }
+
+  /* Pastel */
+  #pastel { text-align: center; }
+  #pastel h3, .titulo { font-family: "Special Elite", monospace; font-weight: 400; font-size: clamp(1.4rem, 5vw, 2rem); margin-bottom: .6rem; color: var(--rosa); }
+  .sub { font-style: italic; opacity: .8; margin-bottom: 2.5rem; }
+  .torta { position: relative; width: 240px; height: 200px; margin: 0 auto; cursor: pointer; }
+  .capa { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 12px; }
+  .capa.c1 { bottom: 0; width: 240px; height: 80px; background: linear-gradient(#e89aaf, #c46b85); }
+  .capa.c2 { bottom: 70px; width: 190px; height: 70px; background: linear-gradient(#f6d2da, #e89aaf); }
+  .capa.c1::after, .capa.c2::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 18px; border-radius: 12px 12px 50% 50%; background: var(--crema); opacity: .9; }
+  .velas { position: absolute; bottom: 140px; left: 50%; transform: translateX(-50%); display: flex; gap: 22px; }
+  .vela { width: 10px; height: 42px; background: repeating-linear-gradient(45deg, #fff 0 6px, var(--rosa) 6px 12px); border-radius: 3px; position: relative; }
+  .llama { position: absolute; top: -22px; left: 50%; width: 14px; height: 22px; margin-left: -7px; background: radial-gradient(circle at 50% 70%, #fff6c9 0%, #ffcc4d 45%, #ff7b2e 80%, transparent 82%); border-radius: 50% 50% 35% 35%; animation: titila .15s infinite alternate; transition: opacity .4s, transform .4s; }
+  .vela.apagada .llama { opacity: 0; transform: scale(.2) translateY(-10px); }
+  @keyframes titila { to { transform: scale(1.08) rotate(3deg); } }
+  #deseo { margin-top: 2rem; min-height: 3em; font-style: italic; color: var(--oro); transition: opacity 1s; }
+
+  /* Razones */
+  #razones { background: linear-gradient(var(--noche), #1a0f1a, var(--noche)); }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .carta { perspective: 800px; height: 170px; cursor: pointer; }
+  .carta-in { position: relative; width: 100%; height: 100%; transition: transform .7s; transform-style: preserve-3d; }
+  .carta.girada .carta-in { transform: rotateY(180deg); }
+  .cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; }
+  .frente { background: linear-gradient(135deg, var(--vino), #2b0d18); border: 1px solid rgba(243,182,196,.3); font-family: "Special Elite", monospace; font-size: 2rem; color: var(--rosa); }
+  .atras { background: var(--crema); color: var(--tinta); transform: rotateY(180deg); font-size: 1rem; line-height: 1.35; }
+
+  /* Testamento */
+  #testamento { background: #120c10; }
+  .papel {
+    background: var(--crema); color: var(--tinta);
+    padding: 3rem 2rem; border-radius: 4px; position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,.6);
+    background-image: repeating-linear-gradient(transparent 0 31px, rgba(92,26,43,.12) 31px 32px);
+  }
+  .papel::before { content: ""; position: absolute; top: 0; bottom: 0; left: 2.2rem; width: 1px; background: rgba(92,26,43,.25); }
+  .papel h3 { font-family: "Special Elite", monospace; font-weight: 400; text-align: center; font-size: 1.5rem; letter-spacing: .1em; color: var(--vino); margin-bottom: .3rem; }
+  .papel .fecha { text-align: center; font-family: "Special Elite", monospace; font-size: .8rem; opacity: .6; margin-bottom: 2rem; }
+  .papel p { margin-bottom: 1.1rem; padding-left: 1.4rem; font-size: 1.12rem; }
+  .papel .clausula { font-family: "Special Elite", monospace; font-size: .85rem; color: var(--vino); letter-spacing: .08em; display: block; margin-bottom: .2rem; }
+  .papel .voz { font-style: italic; color: #6b4a52; }
+  .firma { font-family: "Dancing Script", cursive; font-size: 2.2rem; color: var(--vino); text-align: right; margin-top: 2rem; padding-right: .5rem; }
+  .sello { position: absolute; bottom: 1.5rem; left: 2.5rem; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #a3324f, #5c1a2b); display: flex; align-items: center; justify-content: center; font-family: "Dancing Script", cursive; color: var(--crema); font-size: 1.8rem; transform: rotate(-12deg); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+
+  /* Final */
+  #final { text-align: center; background: radial-gradient(circle at 50% 60%, #3a1426 0%, var(--noche) 65%); }
+  #final h3 { font-family: "Dancing Script", cursive; font-size: clamp(2.4rem, 10vw, 4.5rem); color: #fff; }
+  #final p { max-width: 520px; margin: 1.5rem auto 0; }
+  .latido { display: inline-block; font-size: 3rem; color: #e0567a; animation: latir 1.2s infinite; margin-top: 2rem; cursor: pointer; user-select: none; }
+  @keyframes latir { 0%,100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+
+  /* Corazones y confeti */
+  .particula { position: fixed; pointer-events: none; z-index: 40; will-change: transform, opacity; }
+  #cielo { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .estrella { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: brillo 3s infinite; }
+  @keyframes brillo { 50% { opacity: .15; } }
+  main { position: relative; z-index: 1; }
+
+  #musica { position: fixed; bottom: 1rem; right: 1rem; z-index: 45; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--rosa); background: rgba(14,10,20,.8); color: var(--rosa); font-size: 1.2rem; cursor: pointer; display: none; }
+
+  @media (max-width: 480px) {
+    body { font-size: 18px; }
+    .papel { padding: 2.5rem 1.2rem 7rem; }
+    .papel::before { left: 1.2rem; }
+    .papel p { padding-left: .9rem; font-size: 1.05rem; }
+    .sello { left: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="portada">
+  <h1 id="hola"></h1>
+  <p id="hola-sub">Sé que estás leyendo esto. Y sé que estás sonriendo.</p>
+  <button class="boton" id="entrar">Entrar</button>
+</div>
+
+<div id="cielo"></div>
+<button id="musica" title="Música">♪</button>
+
+<main>
+  <section id="hero">
+    <div class="contenedor aparece">
+      <div class="pequeno">8 de diciembre</div>
+      <h2>Feliz cumpleaños</h2>
+      <div class="nombre">AMERIÉ CASTILLO</div>
+      <img src="gatito_con_corazon.png" alt="Gatito con un corazón">
+    </div>
+    <div class="flecha">baja despacito ↓</div>
+  </section>
+
+  <section id="pastel">
+    <div class="contenedor aparece">
+      <h3>Pide un deseo</h3>
+      <p class="sub">Toca las velitas para soplarlas, una por una, sin trampa</p>
+      <div class="torta" id="torta">
+        <div class="velas">
+          <div class="vela"><div class="llama"></div></div>
+          <div class="vela"><div class="llama"></div></div>
+          <div class="vela"><div class="llama"></div></div>
+          <div class="vela"><div class="llama"></div></div>
+          <div class="vela"><div class="llama"></div></div>
+        </div>
+        <div class="capa c2"></div>
+        <div class="capa c1"></div>
+      </div>
+      <p id="deseo"></p>
+    </div>
+  </section>
+
+  <section id="razones">
+    <div class="contenedor aparece">
+      <h3 class="titulo" style="text-align:center">Cosas que anoté de ti</h3>
+      <p class="sub" style="text-align:center">Llevo rato tomando nota. Voltea las cartas.</p>
+      <div class="rejilla" id="rejilla"></div>
+    </div>
+  </section>
+
+  <section id="testamento">
+    <div class="contenedor aparece">
+      <div class="papel">
+        <h3>MI TESTAMENTO</h3>
+        <div class="fecha">escrito a mano, con el corazón en la otra</div>
+
+        <p class="voz">Hola, tú.</p>
+
+        <p>Sí, tú. La que se ríe con la boca y con los ojos al mismo tiempo, como si no supiera que alguien la está mirando. Pues alguien te está mirando. Siempre fui yo.</p>
+
+        <p>La gente cree que el amor llega como en las películas, con música y cámara lenta. Mentira. El amor llega un martes cualquiera, sin avisar, y se queda a vivir en tu cabeza sin pagar renta. Así llegaste tú, Amerié. Y yo, que me creía tan listo, no vi venir nada.</p>
+
+        <p>Me gusta pensar que soy un tipo normal. Pero te conozco los gestos de memoria. Sé cómo frunces la nariz cuando algo no te convence, sé qué canción pones cuando estás triste y cuál cuando te sientes la más bonita del mundo, que por cierto lo eres. No es obsesión. Bueno, un poquito. Pero es la buena.</p>
+
+        <p>Así que hoy, en tu cumpleaños, dejo esto por escrito, para que conste. Por si algún día se te olvida.</p>
+
+        <p><span class="clausula">PRIMERO.</span>Te dejo mis mañanas. Todas. Incluidas las que amanezco de mal humor y tú me lo quitas con un mensaje tonto.</p>
+
+        <p><span class="clausula">SEGUNDO.</span>Te dejo mi paciencia, que no es mucha, pero contigo se estira como chicle.</p>
+
+        <p><span class="clausula">TERCERO.</span>Te dejo el lado bueno de la cama, el último pedazo de lo que sea que estemos comiendo y el control remoto. Este último me duele, pero es amor.</p>
+
+        <p><span class="clausula">CUARTO.</span>Te dejo mis miedos, para que veas que no tengo tantos, y que casi todos tienen que ver con perderte.</p>
+
+        <p><span class="clausula">QUINTO.</span>Te dejo mi abrazo de los domingos, mi chaqueta cuando haga frío y mi hombro para cuando el mundo se ponga pesado.</p>
+
+        <p><span class="clausula">SEXTO.</span>Te dejo la promesa de cuidarte. De verdad. De estar pendiente de ti como quien cuida lo único que de verdad le importa. Porque eso eres.</p>
+
+        <p><span class="clausula">Y POR ÚLTIMO.</span>Te dejo a mí. Entero. Con mis manías, mis chistes malos y esta forma rara de quererte que tengo, tan intensa que a veces me asusta, pero tan bonita que no la cambiaría por nada.</p>
+
+        <p class="voz">Dicen que hay personas que uno encuentra por casualidad. Yo no creo en eso. Yo creo que te estuve buscando toda la vida sin saber tu nombre. Y ahora que lo sé, lo escribo en todas partes.</p>
+
+        <p>Feliz cumpleaños, mi amor. Que este año te trate tan bonito como tú me tratas a mí. Y si no, aquí estoy yo para encargarme.</p>
+
+        <p class="voz">Te estoy mirando. Siempre. Pero con cariño.</p>
+
+        <div class="firma">Tuyo, siempre</div>
+        <div class="sello">A</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="final">
+    <div class="contenedor aparece">
+      <h3>Te amo, Amerié</h3>
+      <p>Gracias por existir, por elegirme y por aguantarme. Hoy es tu día, pero el regalo de verdad lo recibí yo el día que te conocí.</p>
+      <div class="latido" id="latido" title="Tócame">❤</div>
+      <p style="font-size:.9rem;opacity:.6;margin-top:.5rem">tócalo</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* ---------- Portada con efecto máquina de escribir ---------- */
+  const texto = "Hola, tú.";
+  const hola = document.getElementById("hola");
+  let i = 0;
+  function escribir() {
+    if (i <= texto.length) {
+      hola.textContent = texto.slice(0, i++);
+      setTimeout(escribir, 160);
+    } else {
+      setTimeout(() => document.getElementById("hola-sub").classList.add("ver"), 400);
+      setTimeout(() => document.getElementById("entrar").classList.add("ver"), 1400);
+    }
+  }
+  setTimeout(escribir, 700);
+
+  /* ---------- Música suave generada (sin archivos) ---------- */
+  let ctx, sonando = false, temporizador;
+  const notas = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46, 523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33];
+  function tocarNota(f, t) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.06, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + 1.5);
+  }
+  function bucle() {
+    const ahora = ctx.currentTime;
+    notas.forEach((f, k) => tocarNota(f, ahora + k * 0.45));
+    temporizador = setTimeout(bucle, notas.length * 450);
+  }
+  function iniciarMusica() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      ctx.resume(); bucle(); sonando = true;
+      document.getElementById("musica").style.display = "block";
+    } catch (e) {}
+  }
+  document.getElementById("musica").addEventListener("click", () => {
+    if (sonando) { clearTimeout(temporizador); ctx.suspend(); sonando = false; musica.style.opacity = .5; }
+    else { ctx.resume(); bucle(); sonando = true; musica.style.opacity = 1; }
+  });
+
+  document.getElementById("entrar").addEventListener("click", () => {
+    document.getElementById("portada").classList.add("fuera");
+    iniciarMusica();
+    lluvia(60, ["❤", "✦", "♡"]);
+  });
+
+  /* ---------- Estrellas de fondo ---------- */
+  const cielo = document.getElementById("cielo");
+  for (let s = 0; s < 70; s++) {
+    const e = document.createElement("div");
+    e.className = "estrella";
+    e.style.left = Math.random() * 100 + "%";
+    e.style.top = Math.random() * 100 + "%";
+    e.style.animationDelay = Math.random() * 3 + "s";
+    e.style.opacity = Math.random() * .7 + .2;
+    cielo.appendChild(e);
+  }
+
+  /* ---------- Partículas ---------- */
+  const colores = ["#f3b6c4", "#e0567a", "#d9b26f", "#ffffff", "#c46b85"];
+  function lluvia(n, simbolos) {
+    for (let k = 0; k < n; k++) {
+      const p = document.createElement("div");
+      p.className = "particula";
+      p.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.top = "-30px";
+      p.style.color = colores[Math.floor(Math.random() * colores.length)];
+      p.style.fontSize = (12 + Math.random() * 18) + "px";
+      document.body.appendChild(p);
+      const dur = 3000 + Math.random() * 3000;
+      p.animate([
+        { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+        { transform: `translateY(${window.innerHeight + 60}px) translateX(${(Math.random() - .5) * 200}px) rotate(${Math.random() * 720}deg)`, opacity: .2 }
+      ], { duration: dur, delay: Math.random() * 1200, easing: "ease-in", fill: "forwards" });
+      setTimeout(() => p.remove(), dur + 1500);
+    }
+  }
+  function estallido(x, y, n) {
+    for (let k = 0; k < n; k++) {
+      const p = document.createElement("div");
+      p.className = "particula";
+      p.textContent = "❤";
+      p.style.left = x + "px"; p.style.top = y + "px";
+      p.style.color = colores[Math.floor(Math.random() * colores.length)];
+      p.style.fontSize = (10 + Math.random() * 16) + "px";
+      document.body.appendChild(p);
+      const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 140;
+      p.animate([
+        { transform: "translate(-50%,-50%) scale(.4)", opacity: 1 },
+        { transform: `translate(${Math.cos(ang) * dist - 10}px, ${Math.sin(ang) * dist - 10}px) scale(1.1)`, opacity: 0 }
+      ], { duration: 1100 + Math.random() * 600, easing: "cubic-bezier(.2,.8,.3,1)", fill: "forwards" });
+      setTimeout(() => p.remove(), 1900);
+    }
+  }
+
+  /* ---------- Aparecer al hacer scroll ---------- */
+  const obs = new IntersectionObserver(entradas => {
+    entradas.forEach(en => { if (en.isIntersecting) en.target.classList.add("visible"); });
+  }, { threshold: .15 });
+  document.querySelectorAll(".aparece").forEach(el => obs.observe(el));
+
+  /* ---------- Velitas ---------- */
+  const velas = document.querySelectorAll(".vela");
+  let apagadas = 0;
+  velas.forEach(v => v.addEventListener("click", ev => {
+    ev.stopPropagation();
+    if (v.classList.contains("apagada")) return;
+    v.classList.add("apagada"); apagadas++;
+    if (apagadas === velas.length) {
+      document.getElementById("deseo").textContent = "Listo, deseo pedido. No me lo cuentes, pero si tiene que ver conmigo, ya se te cumplió.";
+      lluvia(90, ["✦", "❤", "★", "♡"]);
+    }
+  }));
+  document.getElementById("torta").addEventListener("click", () => {
+    const prendida = [...velas].find(v => !v.classList.contains("apagada"));
+    if (prendida) prendida.click();
+  });
+
+  /* ---------- Cartas de razones ---------- */
+  const razones = [
+    "Tu risa, esa que te sale cuando algo te da demasiada gracia y ya no puedes parar",
+    "Cómo me miras cuando crees que no me doy cuenta. Me doy cuenta.",
+    "Que contigo hasta hacer fila se siente como una cita",
+    "Tu forma de decir mi nombre",
+    "Que eres terca, pero terca bonita",
+    "Tus mensajes de buenos días, aunque a veces lleguen al mediodía",
+    "Que me haces querer ser mejor sin pedírmelo",
+    "Tus abrazos, que arreglan cosas que ni sabía que estaban rotas",
+    "Que eres mi persona favorita para no hacer nada",
+    "Porque eres tú. Y con eso basta."
+  ];
+  const rejilla = document.getElementById("rejilla");
+  razones.forEach((r, k) => {
+    const c = document.createElement("div");
+    c.className = "carta";
+    c.innerHTML = `<div class="carta-in"><div class="cara frente">${String(k + 1).padStart(2, "0")}</div><div class="cara atras">${r}</div></div>`;
+    c.addEventListener("click", ev => {
+      c.classList.toggle("girada");
+      if (c.classList.contains("girada")) estallido(ev.clientX, ev.clientY, 10);
+    });
+    rejilla.appendChild(c);
+  });
+
+  /* ---------- Corazón final ---------- */
+  document.getElementById("latido").addEventListener("click", ev => {
+    estallido(ev.clientX, ev.clientY, 30);
+    lluvia(40, ["❤", "♡"]);
+  });
+</script>
+</body>
+</html>
