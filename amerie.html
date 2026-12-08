@@ -84,31 +84,21 @@
   .llama { position: absolute; top: -22px; left: 50%; width: 14px; height: 22px; margin-left: -7px; background: radial-gradient(circle at 50% 70%, #fff6c9 0%, #ffcc4d 45%, #ff7b2e 80%, transparent 82%); border-radius: 50% 50% 35% 35%; animation: titila .15s infinite alternate; transition: opacity .4s, transform .4s; }
   .vela.apagada .llama { opacity: 0; transform: scale(.2) translateY(-10px); }
   @keyframes titila { to { transform: scale(1.08) rotate(3deg); } }
-  #deseo { margin-top: 1.5rem; min-height: 3em; font-style: italic; color: var(--oro); transition: opacity 1s; }
-  .deseos { list-style: none; margin-top: 2rem; text-align: left; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .deseos { list-style: none; margin: 2rem auto 0; text-align: left; max-width: 520px; }
   .deseos li { padding: .7rem 0 .7rem 2rem; position: relative; border-bottom: 1px solid rgba(243,182,196,.15); animation: entra .8s ease both; }
   .deseos li::before { content: "✦"; position: absolute; left: .3rem; color: var(--oro); }
   @keyframes entra { from { opacity: 0; transform: translateY(12px); } }
-
-  /* Por si dudas */
-  #dudas { background: linear-gradient(var(--noche), #1f0d17, var(--noche)); }
-  .nota { border: 1px solid rgba(243,182,196,.35); border-radius: 18px; padding: 2.5rem 1.8rem; background: rgba(92,26,43,.18); box-shadow: 0 0 60px rgba(224,86,122,.08) inset; }
-  .nota h3 { font-family: "Special Elite", monospace; font-weight: 400; color: var(--rosa); font-size: clamp(1.3rem, 5vw, 1.8rem); text-align: center; margin-bottom: 1.8rem; }
-  .nota p { margin-bottom: 1.1rem; }
-  .nota .fuerte { color: #fff; font-size: 1.2rem; }
-  .nota .firma { color: var(--rosa); }
-  em { font-style: italic; color: var(--vino); }
-  .nota em, #final em { color: var(--rosa); }
+  #deseo { margin-top: 1.5rem; min-height: 3em; font-style: italic; color: var(--oro); transition: opacity 1s; }
 
   /* Razones */
   #razones { background: linear-gradient(var(--noche), #1a0f1a, var(--noche)); }
   .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-top: 2rem; }
-  .carta { perspective: 800px; height: 210px; cursor: pointer; }
+  .carta { perspective: 800px; height: 200px; cursor: pointer; }
   .carta-in { position: relative; width: 100%; height: 100%; transition: transform .7s; transform-style: preserve-3d; }
   .carta.girada .carta-in { transform: rotateY(180deg); }
   .cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; }
   .frente { background: linear-gradient(135deg, var(--vino), #2b0d18); border: 1px solid rgba(243,182,196,.3); font-family: "Special Elite", monospace; font-size: 2rem; color: var(--rosa); }
-  .atras { background: var(--crema); color: var(--tinta); transform: rotateY(180deg); font-size: .95rem; line-height: 1.35; }
+  .atras { background: var(--crema); color: var(--tinta); transform: rotateY(180deg); font-size: 1rem; line-height: 1.35; }
 
   /* Testamento */
   #testamento { background: #120c10; }
@@ -156,7 +146,7 @@
 
 <div id="portada">
   <h1 id="hola"></h1>
-  <p id="hola-sub">Cuatro años juntos y todavía me tiemblan las manos cuando te escribo.</p>
+  <p id="hola-sub">Sé que estás leyendo esto. Y sé que estás sonriendo.</p>
   <button class="boton" id="entrar">Entrar</button>
 </div>
 
@@ -167,8 +157,8 @@
   <section id="hero">
     <div class="contenedor aparece">
       <div class="pequeno">8 de diciembre</div>
-      <h2>Feliz cumpleaños, Amerié</h2>
-      <div class="nombre">mi negra hermosa</div>
+      <h2>Feliz cumpleaños</h2>
+      <div class="nombre">AMERIÉ</div>
       <img src="gatito_con_corazon.png" alt="Gatito con un corazón">
     </div>
     <div class="flecha">baja despacito ↓</div>
@@ -176,8 +166,8 @@
 
   <section id="pastel">
     <div class="contenedor aparece">
-      <h3>Cinco deseos para tu nuevo año</h3>
-      <p class="sub">Cada velita que soples te cuenta uno. Son míos, pero son para ti.</p>
+      <h3>Pide un deseo</h3>
+      <p class="sub">Toca las velitas para soplarlas, una por una, sin trampa. Cada una esconde un deseo mío para tu nuevo año.</p>
       <div class="torta" id="torta">
         <div class="velas">
           <div class="vela"><div class="llama"></div></div>
@@ -197,7 +187,7 @@
   <section id="razones">
     <div class="contenedor aparece">
       <h3 class="titulo" style="text-align:center">Cosas que anoté de ti</h3>
-      <p class="sub" style="text-align:center">Cuatro años tomando nota. Voltea las cartas.</p>
+      <p class="sub" style="text-align:center">Llevo rato tomando nota. Voltea las cartas.</p>
       <div class="rejilla" id="rejilla"></div>
     </div>
   </section>
@@ -208,53 +198,38 @@
         <h3>MI TESTAMENTO</h3>
         <div class="fecha">escrito a mano, con el corazón en la otra</div>
 
-        <p class="voz">Hola, tú.</p>
+        <p class="voz">Hola, Amerié.</p>
 
-        <p>Cuatro años. Eso llevamos. Y todavía hay días en que te veo y siento que te estoy conociendo por primera vez.</p>
+        <p>Sí, a ti. La que se ríe con la boca y con los ojos al mismo tiempo, como si no supiera que alguien la está queriendo así de bonito. Pues alguien te está queriendo así. Siempre fui yo.</p>
 
-        <p>Septiembre de 2026 fue el peor mes de mi vida. No lo digo para que te duela. Lo digo porque ahí aprendí cuánto pesa un mundo sin ti. Pesa todo.</p>
+        <p>La gente cree que el amor llega como en las películas, con música y cámara lenta. Mentira. El amor llega un martes cualquiera, sin avisar, y se queda a vivir en tu cabeza sin pagar renta. Así llegaste tú, Amerié. Y yo, que me creía tan listo, no vi venir nada.</p>
 
-        <p>Los dos escribíamos 11:11 en el chat del otro. Y ninguno lo enviaba. Dos tontos pidiendo el mismo deseo en silencio.</p>
+        <p>Me gusta pensar que soy un tipo normal. Pero te conozco los gestos de memoria. Sé cómo frunces la nariz cuando algo no te convence, sé qué canción pones cuando estás triste y cuál cuando te sientes la más bonita del mundo, que por cierto lo eres. No es obsesión. Bueno, un poquito. Pero es la buena.</p>
 
-        <p>Así que hoy, en tu cumpleaños, dejo esto por escrito. Para que conste. Para que nunca se te olvide.</p>
+        <p>Así que hoy, en tu cumpleaños, dejo esto por escrito, para que conste. Por si algún día se te olvida.</p>
 
-        <p><span class="clausula">PRIMERO.</span>Te dejo cada 11:11. El que me dedicaste cuando yo creía que te había perdido. Y el del 11 del 11 a las 11:11, cuando te escribí y me confesaste que tú también me pedías como deseo. Desde ese día el reloj es nuestro.</p>
+        <p><span class="clausula">PRIMERO.</span>Te dejo mis mañanas. Todas. Incluidas las que amanezco de mal humor y tú me lo quitas con un mensaje tonto.</p>
 
-        <p><span class="clausula">SEGUNDO.</span>Te dejo el 31 de octubre. Te llevé un shuco y nos besamos por accidente. Tú le dices accidente. Yo le digo universo.</p>
+        <p><span class="clausula">SEGUNDO.</span>Te dejo mi paciencia, que no es mucha, pero contigo se estira como chicle.</p>
 
-        <p><span class="clausula">TERCERO.</span>Te dejo el masaje que te prometí. Sigue pendiente, pero no olvidado. Y los papelitos con frases que te estoy haciendo, uno por uno. Ninguno alcanza. Todos son tuyos.</p>
+        <p><span class="clausula">TERCERO.</span>Te dejo el lado bueno de la cama, el último pedazo de lo que sea que estemos comiendo y el control remoto. Este último me duele, pero es amor.</p>
 
-        <p><span class="clausula">CUARTO.</span>Te dejo la Laguna. Todavía no hemos ido. Pero ya es nuestra.</p>
+        <p><span class="clausula">CUARTO.</span>Te dejo mis miedos, para que veas que no tengo tantos, y que casi todos tienen que ver con perderte. Y el más grande es que algún día te falte un abrazo y yo no esté ahí para dártelo.</p>
 
-        <p><span class="clausula">QUINTO.</span>Te dejo mi paciencia nueva. Antes no sabía esperar. Ahora te espero sin prisa. Y te prometo respirar antes de enojarme. Esa promesa también es tuya.</p>
+        <p><span class="clausula">QUINTO.</span>Te dejo mi abrazo de los domingos, mi chaqueta cuando haga frío y mi hombro para cuando el mundo se ponga pesado.</p>
 
-        <p><span class="clausula">SEXTO.</span>Te dejo mi respuesta. Me dijiste <em>no me dejes nunca</em>. Me dijiste <em>mejoremos</em>. Me dijiste <em>no quiero perderte y perderme</em>. Aquí va, por escrito. No te voy a dejar. Vamos a mejorar. Y quiero que sigas siendo tú.</p>
+        <p><span class="clausula">SEXTO.</span>Te dejo la promesa de cuidarte. De verdad. De estar pendiente de ti como quien cuida lo único que de verdad le importa. Porque eso eres.</p>
 
-        <p><span class="clausula">Y POR ÚLTIMO.</span>Te dejo a mí. Entero. Con mis manías y esta forma intensa de quererte. Tú me dices <em>mi cielo hermoso</em>. Yo te digo mi negra hermosa, mi dulce sueño. Y no hay testamento que alcance para todo lo demás.</p>
+        <p><span class="clausula">Y POR ÚLTIMO.</span>Te dejo a mí. Entero. Con mis manías, mis chistes malos y esta forma rara de quererte que tengo, tan intensa que a veces me asusta, pero tan bonita que no la cambiaría por nada.</p>
 
-        <p class="voz">Te quedaste dormida en mi carro y entendí algo. Tu calma es mi lugar favorito. Y pienso vivir ahí.</p>
+        <p class="voz">Dicen que hay personas que uno encuentra por casualidad. Yo no creo en eso. Yo creo que te estuve buscando toda la vida sin saber tu nombre. Y ahora que lo sé, lo escribo en todas partes.</p>
 
-        <p>Feliz cumpleaños, mi dulce sueño. Volvimos. Y esta vez sé exactamente lo que tengo.</p>
+        <p>Feliz cumpleaños, mi amor. Que este año te trate tan bonito como tú me tratas a mí. Y si no, aquí estoy yo para encargarme.</p>
 
-        <div class="firma">Tuyo, Ale</div>
+        <p class="voz">Y aunque no me veas, siempre estoy pensándote.</p>
+
+        <div class="firma">Tuyo, siempre. A</div>
         <div class="sello">A</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="dudas">
-    <div class="contenedor aparece">
-      <div class="nota">
-        <h3>Por si algún día dudas</h3>
-        <p>Sé que a veces te da miedo. Que piensas que alguien mejor me va a gustar.</p>
-        <p class="fuerte">Ese alguien no existe.</p>
-        <p>No porque no haya más gente en el mundo. Hay muchísima. Es que ninguna eres tú.</p>
-        <p>Yo no te elijo a pesar de cómo eres. Te elijo por cómo eres. Con tus nervios antes de vernos, con tus dudas, con tu calma, con tus gatos y tus stickers de Pusheen.</p>
-        <p>Pasé un mes entero sin ti. Tuve todo el tiempo del mundo para buscar a alguien mejor. Lo único que hice fue escribir 11:11 en tu chat.</p>
-        <p>Tú me escribiste que podrías llenar páginas enteras con razones para amarme. Esta es una de las mías. Y es la más corta.</p>
-        <p class="fuerte">Te elijo a ti. Tal como eres. Hoy y todos los días que vengan.</p>
-        <p>Así que cuando dudes, vuelve aquí. Aquí sigo. Eligiéndote.</p>
-        <div class="firma">A</div>
       </div>
     </div>
   </section>
@@ -262,8 +237,7 @@
   <section id="final">
     <div class="contenedor aparece">
       <h3>Te amo, Amerié</h3>
-      <p>Tú dices que soy tu atardecer. Tú eres mi amanecer. Qué suerte la mía, que el día entero sea nuestro.</p>
-      <p>Te amo con toda mi alma, como tú dices. Y un poquito más, como digo yo.</p>
+      <p>Gracias por existir, por elegirme y por aguantarme. Hoy es tu día, pero el regalo de verdad lo recibí yo el día que te conocí.</p>
       <div class="latido" id="latido" title="Tócame">❤</div>
       <p style="font-size:.9rem;opacity:.6;margin-top:.5rem">tócalo</p>
     </div>
@@ -272,7 +246,7 @@
 
 <script>
   /* ---------- Portada con efecto máquina de escribir ---------- */
-  const texto = "Hola, tú.";
+  const texto = "Hola, Amerié.";
   const hola = document.getElementById("hola");
   let i = 0;
   function escribir() {
@@ -379,11 +353,11 @@
 
   /* ---------- Velitas ---------- */
   const deseos = [
-    "Que por fin vayamos a la Laguna. Tú y yo, sin reloj.",
-    "Despertar juntos. Ser tu primer pensamiento y también lo primero que veas.",
-    "Que Bigotes, Chikis y Juanito estén sanos y siempre cerca de ti. Juanito también, con todo y su cara de albañil.",
-    "Llevarte al mar y a un bosque con neblina. Tus dos lugares favoritos. Y tú en medio, que es el mío.",
-    "Que sigas siendo tú. Ese es el deseo más grande de todos."
+    "Ver un atardecer frente al mar contigo",
+    "Caminar por un bosque con neblina, de la mano y sin prisa",
+    "Ver las estrellas lejos de la ciudad, abrazados",
+    "Escuchar la lluvia desde una cabaña en la montaña",
+    "Despertar a tu lado y que seas lo primero que vea"
   ];
   const velas = document.querySelectorAll(".vela");
   const lista = document.getElementById("deseos");
@@ -396,10 +370,10 @@
     li.textContent = deseos[apagadas];
     lista.appendChild(li);
     apagadas++;
-    const r = v.getBoundingClientRect();
-    estallido(r.left + r.width / 2, r.top, 8);
+    const rc = v.getBoundingClientRect();
+    estallido(rc.left + rc.width / 2, rc.top, 8);
     if (apagadas === velas.length) {
-      document.getElementById("deseo").textContent = "Ahora te toca a ti. Pide el tuyo. Yo el mío ya lo sé, lo pido todos los días a las 11:11.";
+      document.getElementById("deseo").textContent = "Listo, deseo pedido. No me lo cuentes, pero si tiene que ver conmigo, ya se te cumplió.";
       lluvia(90, ["✦", "❤", "★", "♡"]);
     }
   }));
@@ -410,14 +384,14 @@
 
   /* ---------- Cartas de razones ---------- */
   const razones = [
-    "Bigotes se perdió y regresó el 13 de noviembre. Lo que tú amas siempre vuelve. Yo también volví.",
-    "Chikis, Bigotes y Juanito son tu vida. Y tú eres la mía.",
-    "Juanito tiene cara de albañil. Lo sostengo. Y aun así lo quiero.",
-    "Te encantan el bosque con neblina y el mar. A mí me encanta verte a ti hablando de ellos.",
-    "Te quedaste dormida en mi carro. Ahí supe que tu calma es mi lugar favorito.",
-    "Tus stickers de Pusheen. Un gatito gordito diciendo te amo mejor que cualquier poema.",
-    "Te pones nerviosa antes de vernos. Después de cuatro años. No sabes lo que eso me hace.",
-    "Me escribiste que soy tu primer pensamiento al despertar. Tú eres el último antes de dormir."
+    "Cuando te ríes de verdad cierras los ojos y el mundo se hace más pequeño",
+    "Te pones nerviosa antes de vernos aunque llevemos años juntos",
+    "Te brillan los ojos frente a un paisaje bonito y yo prefiero mirarte a ti",
+    "Hablas de tus gatos con todo el corazón",
+    "Me escribes a medianoche cosas que me hacen sonreír todo el día",
+    "Te enojas y a los cinco minutos ya me estás buscando",
+    "Tus abrazos tienen la temperatura exacta de casa",
+    "Tienes la costumbre de hacerme mejor sin darte cuenta"
   ];
   const rejilla = document.getElementById("rejilla");
   razones.forEach((r, k) => {
